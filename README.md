@@ -159,7 +159,7 @@ wwaijd/
 python measure_search.py           # how often it finds well-known passages
 ```
 
-Run it before and after changing the search. The site loads all passage vectors at startup (about 300 MB of memory).
+Run it before and after changing the search. The site loads all passage vectors at startup (the whole site then uses about 1 GB of memory).
 
 ### See who visited and what used the AI
 
