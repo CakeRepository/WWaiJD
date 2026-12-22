@@ -14,25 +14,16 @@
 
     <title>Athelstan | Bible School Scripture Study & Q&A</title>
     <meta name="description"
-        content="Ask Athelstan, a doctorate-level Bible scholar, for scripture-grounded answers—or read the Holy Bible online. Built for Bible school study.">
-    <meta name="keywords"
-        content="bible school, bible study, ask bible questions, scripture search, King James Bible, biblical scholarship, AI bible assistant, read bible online">
+        content="Ask Athelstan, an AI Bible study helper, for scripture-grounded answers—or read the Holy Bible online. Built for Bible school study.">
     <meta name="author" content="Athelstan">
     <link rel="canonical" href="https://wwaijd.org/">
-
-    <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
-    <link rel="icon" type="image/png" sizes="32x32" href="/static/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/static/favicon-16x16.png">
-    <link rel="shortcut icon" href="/static/favicon.ico">
-    <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:site_name" content="Athelstan">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://wwaijd.org/">
     <meta property="og:title" content="Athelstan | Bible School Scripture Study & Q&A">
-    <meta property="og:description" content="Ask Athelstan, a doctorate-level Bible scholar inspired by Æthelstan, for clear answers grounded in Holy Scripture.">
+    <meta property="og:description" content="Ask Athelstan, an AI Bible study helper, for clear answers grounded in Holy Scripture.">
     <meta property="og:image" content="https://wwaijd.org/img/wwaijd-metaimage.png">
     <meta property="og:image:secure_url" content="https://wwaijd.org/img/wwaijd-metaimage.png">
     <meta property="og:image:type" content="image/png">
@@ -44,7 +35,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://wwaijd.org/">
     <meta name="twitter:title" content="Athelstan | Bible School Scripture Study & Q&A">
-    <meta name="twitter:description" content="Ask Athelstan, a doctorate-level Bible scholar, for clear answers grounded in Holy Scripture.">
+    <meta name="twitter:description" content="Ask Athelstan, an AI Bible study helper, for clear answers grounded in Holy Scripture.">
     <meta name="twitter:image" content="https://wwaijd.org/img/wwaijd-metaimage.png">
 
     <!-- Schema.org JSON-LD Structured Data -->
@@ -57,7 +48,7 @@
           "@id": "https://wwaijd.org/#website",
           "url": "https://wwaijd.org/",
           "name": "Athelstan",
-          "description": "Bible school study companion. Ask Athelstan, a doctorate-level Bible scholar, for answers grounded in Holy Scripture.",
+          "description": "Bible school study companion. Ask Athelstan, an AI Bible study helper, for answers grounded in Holy Scripture.",
           "potentialAction": {
             "@type": "SearchAction",
             "target": {
@@ -111,9 +102,8 @@
     }
     </script>
 
+    {% include '_icons.html' %}
     <link rel="stylesheet" href="/static/style.css">
-    <link rel="stylesheet" href="/static/tool_switcher.css">
-    <link rel="stylesheet" href="/static/fundraiser.css">
     <link rel="stylesheet" href="/static/hope_experience.css">
 </head>
 
@@ -124,27 +114,7 @@
     </div>
 
     <div class="container page-shell centered-layout">
-        <!-- Site Header Navigation Box -->
-        <header class="site-header flow-box">
-            <a href="/" class="header-brand">
-                <img src="/static/favicon.svg" alt="Athelstan logo" class="header-brand-svg-logo" style="height: 28px; width: 28px; filter: drop-shadow(0 2px 8px rgba(247, 211, 105, 0.4)); vertical-align: middle; transition: transform 0.3s ease, filter 0.3s ease;">
-                <span>Athelstan</span>
-            </a>
-
-            <nav class="header-nav">
-                <a href="/" class="nav-item is-primary is-active">💬 Ask Athelstan</a>
-                <a href="/bible" class="nav-item is-primary">📖 Read Bible</a>
-                <a href="/devotional" class="nav-item">🔥 Devotional</a>
-                <a href="/prayers" class="nav-item">🙏 Prayer Wall</a>
-                <a href="/plans" class="nav-item">📚 Plans</a>
-                <a href="/topics" class="nav-item">🏷️ Topics</a>
-            </nav>
-
-            <!-- Site Theme Switcher -->
-            <button type="button" id="themeToggleBtn" onclick="toggleTheme()" class="theme-toggle-btn" title="Toggle Kindle Paperwhite mode">
-                📖 Paperwhite
-            </button>
-        </header>
+        {% set active = 'ask' %}{% include '_header.html' %}
 
         <main class="main-content centered-content">
             <!-- MAIN FEATURE: Interactive AI Companion Chat Workspace -->
@@ -154,7 +124,6 @@
                     <div class="chat-header-bar">
                         <div class="chat-header-brand">
                             <div class="chat-avatar-badge">
-                                <span class="live-status-dot" title="Active AI Connection"></span>
                                 <span class="avatar-sparkle">✨</span>
                                 <span class="avatar-title">Athelstan</span>
                             </div>
@@ -162,18 +131,30 @@
 
                         <div class="chat-header-controls">
                             <!-- Tone Focus Selector -->
-                            <div class="chat-tone-pills" role="toolbar" aria-label="Guidance Tone">
-                                <button type="button" class="tone-pill mode-button is-active" data-mode="balanced" title="Lean balanced—Athelstan chooses how to answer">Balanced</button>
-                                <button type="button" class="tone-pill mode-button" data-mode="comfort" title="Lean gentler and more reassuring">Comfort</button>
-                                <button type="button" class="tone-pill mode-button" data-mode="clarity" title="Lean toward practical next steps">Clarity</button>
-                                <button type="button" class="tone-pill mode-button" data-mode="challenge" title="Lean toward loving conviction">Challenge</button>
+                            <div class="chat-tone-pills" role="group" aria-label="Guidance Tone">
+                                <button type="button" class="tone-pill is-active" aria-pressed="true" data-mode="balanced" title="Lean balanced—Athelstan chooses how to answer">Balanced</button>
+                                <button type="button" class="tone-pill" aria-pressed="false" data-mode="comfort" title="Lean gentler and more reassuring">Comfort</button>
+                                <button type="button" class="tone-pill" aria-pressed="false" data-mode="clarity" title="Lean toward practical next steps">Clarity</button>
+                                <button type="button" class="tone-pill" aria-pressed="false" data-mode="challenge" title="Lean toward loving conviction">Challenge</button>
                             </div>
 
-                            <!-- Scripture Translation Selector -->
+                            <!-- What to write, and the translation -->
                             <div class="version-select-wrapper">
-                                <select id="versionSelector" class="chat-version-select" title="Select Scripture Version">
-                                    <option value="kjv" selected>KJV (King James)</option>
-                                    <option value="web">WEB (World English)</option>
+                                <select id="toolSelector" class="chat-version-select" aria-label="What to write">
+                                    <option value="ask" selected>Question</option>
+                                    <option value="study">Bible study</option>
+                                    <option value="prayer">Prayer</option>
+                                    <option value="parable">Parable</option>
+                                    <option value="search">Find verses</option>
+                                </select>
+                            </div>
+                            <div class="version-select-wrapper">
+                                <select id="versionSelector" class="chat-version-select" aria-label="Bible translation">
+                                    {% for v in versions if v.code in ('kjv', 'web') %}
+                                    <option value="{{ v.code }}">{{ v.short }}</option>
+                                    {% else %}
+                                    <option value="kjv">KJV</option>
+                                    {% endfor %}
                                 </select>
                             </div>
 
@@ -185,12 +166,12 @@
                     </div>
 
                     <!-- Interactive Conversation Thread Container -->
-                    <div id="chatMessages" class="chat-messages-container" aria-live="polite">
+                    <div id="chatMessages" class="chat-messages-container" tabindex="0" role="log" aria-live="off" aria-label="Conversation">
                         <!-- Minimal Welcome State -->
                         <div id="chatWelcomeCard" class="chat-welcome-card pure-minimal-welcome">
-                            <div class="welcome-badge">Bible School Study Companion</div>
-                            <h2 class="welcome-title">Ask Athelstan</h2>
-                            <p class="welcome-text">Ask Athelstan, a doctorate-level Bible scholar. He chooses how best to answer—always grounded in Holy Scripture.</p>
+                            <div class="welcome-badge">AI Bible study helper</div>
+                            <h1 class="welcome-title">Ask Athelstan</h1>
+                            <p class="welcome-text">Bring a question, a worry or a passage. Athelstan answers from Scripture and shows you the verses it used.</p>
                             
                             <div class="chat-starter-prompts">
                                 <button type="button" class="starter-pill" data-question="What does Jesus say about handling anxiety and worry?">
@@ -206,8 +187,12 @@
                                     <span>📖</span> Prodigal Son Parable
                                 </button>
                             </div>
+                            <p class="welcome-note">Athelstan is a computer program. It is not Jesus, a pastor or a counselor, and it can be wrong. <a href="/privacy">What we keep</a></p>
                         </div>
                     </div>
+
+                    <p id="chatStatus" class="visually-hidden" role="status"></p>
+                    <template id="careTemplate">{% include '_care.html' %}</template>
 
                     <!-- Floating Scroll To Bottom Button -->
                     <button type="button" id="scrollToBottomBtn" class="scroll-bottom-btn" style="display: none;" title="Scroll to latest message">
@@ -220,90 +205,51 @@
                                 <div class="search-icon">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
                                 </div>
-                                <textarea id="questionInput" placeholder="Ask Athelstan a question..." required rows="1">{% if initial_query %}{{ initial_query }}{% endif %}</textarea>
-                                <button type="button" id="clearInputBtn" class="icon-button clear-input-btn" style="display: none;" title="Clear text">✕</button>
-                                <button type="submit" id="askButton" class="icon-button">
+                                <textarea id="questionInput" placeholder="Ask Athelstan a question..." aria-label="Your message" maxlength="2000" autocomplete="off" rows="1">{{ initial_query }}</textarea>
+                                <button type="button" id="clearInputBtn" class="icon-button clear-input-btn" style="display: none;" title="Clear text" aria-label="Clear text">✕</button>
+                                <button type="submit" id="askButton" class="icon-button" title="Send" aria-label="Send">
                                     <span id="btnIcon" class="btn-content-wrapper">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
-                                        <span id="buttonText" class="visually-hidden">Ask</span>
                                     </span>
-                                    <span id="btnLoader" class="btn-loader-wrapper" style="display: none;">
-                                        <svg class="divine-loader" viewBox="0 0 24 24" width="24" height="24" xmlns="http://www.w3.org/2000/svg">
-                                            <path class="spark-core" d="M12 1L15 9L23 12L15 15L12 23L9 15L1 12L9 9Z" fill="currentColor" />
-                                            <circle class="spark-ring" cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.5" fill="none" opacity="0.6" />
-                                        </svg>
-                                    </span>
+                                    <span id="btnStop" class="btn-content-wrapper" hidden><span class="stop-square"></span></span>
                                 </button>
                             </div>
                         </form>
                     </div>
                 </div>
             </section>
-
-            <!-- Hidden Legacy Containers for JavaScript compatibility -->
-            <div style="display: none !important;">
-                <div class="tool-switcher">
-                    <button type="button" class="tool-button is-active" data-tool="ask">Ask Athelstan</button>
-                    <button type="button" class="tool-button" data-tool="study">Bible Study</button>
-                    <button type="button" class="tool-button" data-tool="prayer">Prayer Request</button>
-                    <button type="button" class="tool-button" data-tool="parable">Parable</button>
-                    <button type="button" class="tool-button" data-tool="quiz">Quiz</button>
-                    <button type="button" class="tool-button" data-tool="search">Search</button>
-                </div>
-                <div class="mode-buttons">
-                    <button type="button" class="mode-button is-active" data-mode="balanced">Balanced</button>
-                </div>
-                <input type="hidden" id="versionSelector" value="kjv">
-                <div class="stream-meter" id="streamMeter"><small id="streamStatusText"></small></div>
-                <div id="prayerPublicContainer"><input type="checkbox" id="prayerPublicCheck"></div>
-                <div id="quizContainer"><div id="quizQuestionArea"></div><div id="quizFeedback"></div><button type="button" id="nextQuizBtn"></button></div>
-                <div id="responseSection">
-                    <div id="queueDisplay"><span id="queuePeople"></span><span id="queuePosNum"></span></div>
-                    <div id="answerText"></div>
-                    <button type="button" id="copyAnswerButton"></button>
-                    <button type="button" id="shareAnswerButton"></button>
-                    <button type="button" id="listenButton"></button>
-                    <span id="activeModePill"></span>
-                    <div id="passagesHeading"></div>
-                    <div id="passagesContainer"></div>
-                </div>
-                <div id="loadingSection"></div>
-                <div id="errorSection"><p id="errorText"></p></div>
-                <div id="healthCard"><span id="healthBadge"></span><p id="healthDetail"></p></div>
-                <div id="recentQuestions"></div>
-                <button type="button" id="clearRecentsButton"></button>
-                <textarea id="sessionNotes"></textarea>
-                <button type="button" id="saveNotesButton"></button>
-                <span id="notesStatus"></span>
-                <span id="modeDescription"></span>
-            </div>
         </main>
 
-        <footer class="site-footer flow-box">
-            <div class="footer-links">
-                <a href="/bible" class="footer-link" style="font-weight: 700; color: var(--accent);">📖 Read the Bible</a>
-                <span class="separator">•</span>
-                <a href="/devotional" class="footer-link">Daily Devotional</a>
-                <span class="separator">•</span>
-                <a href="/plans" class="footer-link">Study Plans</a>
-                <span class="separator">•</span>
-                <a href="/prayers" class="footer-link">Prayer Wall</a>
-                <span class="separator">•</span>
-                <a href="/topics" class="footer-link">Browse Topics</a>
-                <span class="separator">•</span>
-                <button type="button" class="footer-link footer-share-btn" data-share-site title="Share Athelstan">Share</button>
-            </div>
-            <div class="copyright">
-                &copy; 2025 Athelstan
-            </div>
-        </footer>
+        {% include '_footer.html' %}
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
-    <script src="/static/hope_experience.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.5/dist/purify.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
-    <script src="/static/script.js"></script>
+    <script src="/static/site.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.5/dist/purify.min.js" integrity="sha384-nszIONF2FGC59kn+pPFaRa6WUNGwsZgXZiJxJwQbym+TzcH7smolUviLgpPbNx7V" crossorigin="anonymous" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js" integrity="sha384-/TQbtLCAerC3jgaim+N78RZSDYV7ryeoBCVqTuzRrFec2akfBkHS7ACQ3PQhvMVi" crossorigin="anonymous" defer></script>
+    <script src="/static/script.js" defer></script>
+    <script>
+        // The moving background is decoration: skip its download on phones, in reading
+        // mode, and for people who ask their device for less motion.
+        document.addEventListener('DOMContentLoaded', function loadBackground() {
+            const load = (src, integrity) => new Promise((resolve, reject) => {
+                const script = document.createElement('script');
+                Object.assign(script, { src, onload: resolve, onerror: reject });
+                if (integrity) Object.assign(script, { integrity, crossOrigin: 'anonymous' });
+                document.head.appendChild(script);
+            });
+            let started = false;
+            const start = () => {
+                if (started || document.body.classList.contains('paperwhite-mode')
+                    || matchMedia('(prefers-reduced-motion: reduce), (max-width: 768px)').matches) return;
+                started = true;
+                load('https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js', 'sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu')
+                    .then(() => load('/static/hope_experience.js'))
+                    .catch(() => {});
+            };
+            start();
+            document.addEventListener('wwaijd:theme', start);
+        });
+    </script>
 </body>
 
 </html>

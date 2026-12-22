@@ -157,6 +157,8 @@ def chunk_bible_text(texts: List[Dict[str, str]], chunk_size: int = 500) -> List
             if verse_start is None:
                 verse_start = verse_num_str
 
+            # Note: this labels a full chunk one verse too long. The label is part of each stored ID, so it
+            # stays as it is to keep --resume working. verse_search.verse_span reads the true range.
             verse_end = verse_num_str
             verse_content = f"{verse_num_str}. {verse_text} "
 

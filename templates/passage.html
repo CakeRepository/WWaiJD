@@ -14,69 +14,52 @@
     <meta name="robots" content="index, follow">
     <title>{{ title }}</title>
     <meta name="description" content="{{ description }}">
-    <meta name="keywords" content="bible passage, bible verse, scripture, KJV, King James Bible, bible reading, biblical text, holy scripture, {{ book }}, {{ book }} {{ chapter }}">
     <link rel="canonical" href="{{ canonical_url }}">
-    
-    <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
-    <link rel="icon" type="image/png" sizes="32x32" href="/static/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/static/favicon-16x16.png">
-    <link rel="shortcut icon" href="/static/favicon.ico">
-    <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png">
     
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="article">
-    <meta property="og:url" content="{{ og_url }}">
-    <meta property="og:title" content="{{ og_title }}">
-    <meta property="og:description" content="{{ og_description }}">
+    <meta property="og:url" content="{{ canonical_url }}">
+    <meta property="og:title" content="{{ title }}">
+    <meta property="og:description" content="{{ description }}">
     <meta property="og:image" content="https://wwaijd.org/img/wwaijd-metaimage.png">
     <meta property="og:image:secure_url" content="https://wwaijd.org/img/wwaijd-metaimage.png">
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="{{ og_title }}">
+    <meta property="og:image:alt" content="{{ title }}">
     
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="{{ twitter_url }}">
-    <meta name="twitter:title" content="{{ twitter_title }}">
-    <meta name="twitter:description" content="{{ twitter_description }}">
+    <meta name="twitter:url" content="{{ canonical_url }}">
+    <meta name="twitter:title" content="{{ title }}">
+    <meta name="twitter:description" content="{{ description }}">
     <meta name="twitter:image" content="https://wwaijd.org/img/wwaijd-metaimage.png">
-    
-    <!-- Preconnect -->
-    <link rel="preconnect" href="https://cdn.jsdelivr.net">
-    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
-    
     <!-- Schema.org Structured Data -->
     <script type="application/ld+json">
-    {{ schema_json | safe }}
+    {{ schema | tojson }}
     </script>
     
+    {% include '_icons.html' %}
     <link rel="stylesheet" href="/static/style.css">
     <link rel="stylesheet" href="/static/passage.css">
-    <script src="/static/script.js"></script>
+    <script src="/static/site.js" defer></script>
 </head>
 <body>
     <div class="passage-wrapper">
+        {% set active = 'bible' %}{% include '_header.html' %}
         <header class="passage-header flow-box" style="margin-bottom: 24px;">
-            <div class="header-top">
-                <a href="/" class="home-icon" title="Home">🏠</a>
-                <button type="button" id="themeToggleBtn" onclick="toggleTheme()" class="theme-toggle-btn" title="Toggle Kindle Paperwhite mode">
-                    📖 Paperwhite
-                </button>
-            </div>
             <h1>{{ passage_title }}</h1>
             <div style="display: flex; align-items: center; justify-content: center; gap: 10px;">
                 <p class="passage-subtitle" style="margin: 0;">{{ passage_subtitle }}</p>
                 
                 <div class="version-dropdown" id="versionDropdown">
-                    <button class="version-btn" type="button" onclick="toggleVersionMenu(event)" aria-label="Select Bible Version">
+                    <button class="version-btn" type="button" aria-haspopup="true" aria-label="Select Bible Version">
                         <span class="current-version">{{ version|upper }}</span>
                         <span class="dropdown-arrow">▼</span>
                     </button>
-                    <div class="version-menu" role="menu">
+                    <div class="version-menu">
                         {% for v in available_versions %}
-                        <a href="/bible/{{ v.code }}/{{ book }}/{{ chapter }}" class="version-option {% if version == v.code %}active{% endif %}" role="menuitem">
+                        <a href="/bible/{{ v.code }}/{{ book }}/{{ chapter }}" class="version-option {% if version == v.code %}active{% endif %}">
                             <span class="version-code">{{ v.short }}</span>
                             <span class="version-name">{{ v.name }}</span>
                         </a>
@@ -88,7 +71,12 @@
 
         <main class="passage-card">
             <div class="passage-body">
-                {{ passage_content | safe }}
+                {% for number, text in verses %}
+                <div class="verse-row" id="{{ number }}">
+                    <a href="/bible/{{ version }}/{{ book|urlencode }}/{{ chapter }}/{{ number }}" class="verse-link" title="Open {{ book }} {{ chapter }}:{{ number }}"><span class="verse-number">{{ number }}</span></a>
+                    <span class="verse-text">{{ text }}</span>
+                </div>
+                {% endfor %}
             </div>
             
             <div class="chapter-nav">
@@ -104,43 +92,7 @@
             </div>
         </main>
 
-        <footer class="passage-footer">
-            <a href="/" class="back-link">← Return to Athelstan</a>
-        </footer>
+        {% include '_footer.html' %}
     </div>
-
-    <script>
-        // Simple night mode toggle (reused from original)
-        const toggle = document.getElementById('nightModeToggle');
-        const html = document.documentElement;
-        
-        // Check local storage
-        if (localStorage.getItem('wwaijd-theme') === 'light') {
-            html.classList.add('light-mode');
-            toggle.textContent = '🌙';
-        }
-
-        toggle.addEventListener('click', () => {
-            html.classList.toggle('light-mode');
-            const isLight = html.classList.contains('light-mode');
-            localStorage.setItem('wwaijd-theme', isLight ? 'light' : 'dark');
-            toggle.textContent = isLight ? '🌙' : '☀️';
-        });
-
-        // Version Dropdown Logic
-        function toggleVersionMenu(e) {
-            e.stopPropagation();
-            const dropdown = document.getElementById('versionDropdown');
-            dropdown.classList.toggle('open');
-        }
-
-        // Close dropdown when clicking outside
-        document.addEventListener('click', (e) => {
-            const dropdown = document.getElementById('versionDropdown');
-            if (dropdown && dropdown.classList.contains('open') && !dropdown.contains(e.target)) {
-                dropdown.classList.remove('open');
-            }
-        });
-    </script>
 </body>
 </html>

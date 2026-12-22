@@ -6,21 +6,20 @@
 
     <title>What the Bible says about {{ topic_name }} | Athelstan</title>
     <meta name="description" content="{% if overview %}{{ overview[:155] }}...{% else %}Discover key Bible verses, scripture passages, and spiritual devotional guidance about {{ topic_name|lower }}.{% endif %}">
-    <meta name="keywords" content="bible verses about {{ topic_name|lower }}, scripture on {{ topic_name|lower }}, what does the bible say about {{ topic_name|lower }}, {{ topic_name|lower }} in the bible, KJV {{ topic_name|lower }}">
     <link rel="canonical" href="{{ canonical_url }}">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:site_name" content="Athelstan">
     <meta property="og:type" content="article">
     <meta property="og:url" content="{{ canonical_url }}">
-    <meta property="og:title" content="What the Bible says about {{ topic_name }} | WWAIJD">
+    <meta property="og:title" content="What the Bible says about {{ topic_name }} | Athelstan">
     <meta property="og:description" content="{% if overview %}{{ overview[:155] }}...{% else %}Discover key Bible verses and passages about {{ topic_name|lower }}.{% endif %}">
     <meta property="og:image" content="https://wwaijd.org/img/wwaijd-metaimage.png">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="{{ canonical_url }}">
-    <meta name="twitter:title" content="What the Bible says about {{ topic_name }} | WWAIJD">
+    <meta name="twitter:title" content="What the Bible says about {{ topic_name }} | Athelstan">
     <meta name="twitter:description" content="{% if overview %}{{ overview[:155] }}...{% else %}Discover key Bible verses and passages about {{ topic_name|lower }}.{% endif %}">
     <meta name="twitter:image" content="https://wwaijd.org/img/wwaijd-metaimage.png">
 
@@ -33,8 +32,8 @@
           "@type": "ItemPage",
           "@id": "{{ canonical_url }}#webpage",
           "url": "{{ canonical_url }}",
-          "name": "What the Bible says about {{ topic_name }}",
-          "description": "{% if overview %}{{ overview[:155]|replace('\"', '\\\"') }}...{% else %}Key Bible verses and devotional passages about {{ topic_name|lower }}.{% endif %}"
+          "name": {{ ("What the Bible says about " ~ topic_name) | tojson }},
+          "description": {{ (overview[:155] if overview else "Key Bible verses about " ~ topic_name) | tojson }}
         },
         {
           "@type": "BreadcrumbList",
@@ -55,7 +54,7 @@
             {
               "@type": "ListItem",
               "position": 3,
-              "name": "{{ topic_name }}",
+              "name": {{ topic_name | tojson }},
               "item": "{{ canonical_url }}"
             }
           ]
@@ -64,8 +63,9 @@
     }
     </script>
 
+    {% include '_icons.html' %}
     <link rel="stylesheet" href="/static/style.css">
-    <script src="/static/script.js"></script>
+    <script src="/static/site.js" defer></script>
     <style>
         .topic-container {
             max-width: 950px;
@@ -104,26 +104,7 @@
 </head>
 <body>
     <div class="topic-container">
-        <!-- Site Header Navigation Box -->
-        <header class="site-header flow-box">
-            <a href="/" class="header-brand">
-                <span class="header-brand-icon">✝️</span>
-                <span>Athelstan</span>
-            </a>
-
-            <nav class="header-nav">
-                <a href="/" class="nav-item is-primary">💬 Ask Athelstan</a>
-                <a href="/bible" class="nav-item is-primary">📖 Read Bible</a>
-                <a href="/devotional" class="nav-item">🔥 Devotional</a>
-                <a href="/prayers" class="nav-item">🙏 Prayer Wall</a>
-                <a href="/plans" class="nav-item">📚 Plans</a>
-                <a href="/topics" class="nav-item is-primary is-active">🏷️ Topics</a>
-            </nav>
-
-            <button type="button" id="themeToggleBtn" onclick="toggleTheme()" class="theme-toggle-btn" title="Toggle Kindle Paperwhite mode">
-                📖 Paperwhite
-            </button>
-        </header>
+        {% set active = 'topics' %}{% include '_header.html' %}
 
         <div class="flow-box" style="margin-bottom: 2rem;">
             <a href="/topics" class="nav-item" style="display: inline-block; margin-bottom: 0.75rem;">← All Topics</a>
@@ -133,21 +114,22 @@
         {% if overview %}
         <div class="topic-overview flow-box" style="margin-bottom: 2rem; border-left: 4px solid var(--accent);">
             <h2 style="margin-top: 0; font-size: 1.3rem; color: var(--accent); margin-bottom: 0.8rem;">Devotional Guidance</h2>
-            <div class="overview-text" style="line-height: 1.7; font-size: 1.05rem;">{{ overview }}</div>
+            <div class="overview-text" style="line-height: 1.7; font-size: 1.05rem;">{{ overview_html }}</div>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 1rem;">This summary was written by AI. The verses below are the source.</p>
         </div>
         {% endif %}
 
         <div class="passages-list">
             {% for passage in passages %}
             <div class="passage-item flow-box">
-                <a href="/bible/{{ version }}/{{ passage.book|urlencode }}/{{ passage.chapter }}#{{ passage.verses.split('-')[0] }}" class="passage-reference">
+                <a href="/bible/{{ version }}/{{ passage.book|urlencode }}/{{ passage.chapter }}#{{ ((passage.verses or '')|string).split('-')[0] }}" class="passage-reference">
                     {{ passage.reference }}
                 </a>
                 <div class="passage-text">{{ passage.text }}</div>
             </div>
             {% else %}
             <div class="flow-box">
-                <p>No passages found for this topic.</p>
+                <p>The verses for this topic are being gathered. Please come back in a minute or two.</p>
             </div>
             {% endfor %}
         </div>
@@ -156,20 +138,7 @@
              <a href="/?q=What+does+the+Bible+say+about+{{ topic_name|urlencode }}%3F" class="nav-item is-primary" style="display: inline-block;">Ask Athelstan about {{ topic_name }} &rarr;</a>
         </div>
 
-        <footer class="site-footer flow-box" style="margin-top: 3rem;">
-            <div class="footer-links">
-                <a href="/topics" class="footer-link">Topics Index</a>
-                <span class="separator">•</span>
-                <a href="/" class="footer-link">Home</a>
-                <span class="separator">•</span>
-                <a href="/bible" class="footer-link">Read the Bible</a>
-                <span class="separator">•</span>
-                <button type="button" class="footer-link footer-share-btn" data-share-site title="Share Athelstan">Share</button>
-            </div>
-            <div class="copyright">
-                &copy; 2025 Athelstan
-            </div>
-        </footer>
+        {% include '_footer.html' %}
     </div>
 </body>
 </html>

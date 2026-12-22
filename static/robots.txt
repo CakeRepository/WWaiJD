@@ -12,11 +12,7 @@ Allow: /plans
 Allow: /prayers
 
 # Disallow internal API write endpoints from search crawlers
-Disallow: /api/ask
-Disallow: /api/ask-stream
-Disallow: /api/prayer
-Disallow: /api/study
-Disallow: /api/quiz
+Disallow: /api/
 Disallow: /tmp/
 Disallow: /__pycache__/
 Disallow: /chroma_db/
@@ -44,4 +40,4 @@ Allow: /
 Sitemap: https://wwaijd.org/sitemap.xml
 
 # LLM Context Discovery File (https://llmstxt.org/)
-LLM-Text: https://wwaijd.org/llms.txt
+# https://wwaijd.org/llms.txt

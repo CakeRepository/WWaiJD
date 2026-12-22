@@ -6,7 +6,6 @@
 
     <title>Community Prayer Wall | Athelstan</title>
     <meta name="description" content="View, share, and pray for community prayer requests. Join in mutual spiritual encouragement anonymously on the Christian prayer wall.">
-    <meta name="keywords" content="prayer wall, online prayer requests, christian prayer wall, pray for others, anonymous prayer request, spiritual support">
     <link rel="canonical" href="https://wwaijd.org/prayers">
 
     <!-- Open Graph / Facebook -->
@@ -58,8 +57,9 @@
     }
     </script>
 
+    {% include '_icons.html' %}
     <link rel="stylesheet" href="/static/style.css">
-    <script src="/static/script.js"></script>
+    <script src="/static/site.js" defer></script>
     <style>
         .prayers-container {
             max-width: 900px;
@@ -137,34 +137,21 @@
             color: #0b1020;
             border-color: var(--accent);
         }
+        .prayer-form { display: grid; gap: 0.5rem; max-width: 620px; }
+        .prayer-form input, .prayer-form textarea {
+            background: var(--panel-soft); color: var(--text-main); border: 1px solid var(--border);
+            border-radius: 10px; padding: 0.7rem; font: inherit; margin-bottom: 0.5rem;
+        }
+        .prayer-form button { justify-self: start; font: inherit; cursor: pointer; }
     </style>
 </head>
 <body>
     <div class="prayers-container">
-        <!-- Site Header Navigation Box -->
-        <header class="site-header flow-box">
-            <a href="/" class="header-brand">
-                <span class="header-brand-icon">✝️</span>
-                <span>Athelstan</span>
-            </a>
-
-            <nav class="header-nav">
-                <a href="/" class="nav-item is-primary">💬 Ask Athelstan</a>
-                <a href="/bible" class="nav-item is-primary">📖 Read Bible</a>
-                <a href="/devotional" class="nav-item">🔥 Devotional</a>
-                <a href="/prayers" class="nav-item is-primary is-active">🙏 Prayer Wall</a>
-                <a href="/plans" class="nav-item">📚 Plans</a>
-                <a href="/topics" class="nav-item">🏷️ Topics</a>
-            </nav>
-
-            <button type="button" id="themeToggleBtn" onclick="toggleTheme()" class="theme-toggle-btn" title="Toggle Kindle Paperwhite mode">
-                📖 Paperwhite
-            </button>
-        </header>
+        {% set active = 'prayers' %}{% include '_header.html' %}
 
         <div class="flow-box" style="text-align: center; margin-bottom: 2rem;">
             <h1>Community Prayer Wall</h1>
-            <p style="color: var(--text-muted); max-width: 600px; margin: 0.5rem auto 0;">Carry each other's burdens, and in this way you will fulfill the law of Christ. Read shared requests and join in prayer.</p>
+            <p style="color: var(--text-muted); max-width: 600px; margin: 0.5rem auto 0;">Bear ye one another's burdens, and so fulfil the law of Christ. (Galatians 6:2)</p>
         </div>
 
         <div class="prayers-list">
@@ -176,41 +163,34 @@
                 </div>
                 <div class="prayer-actions">
                     <span class="date-badge">Submitted {{ prayer.created_at[:10] }}</span>
-                    <button class="pray-button" onclick="prayFor('{{ prayer.id }}', this)" aria-label="Pray for this request">
-                        <span>🙏 Prayed</span>
+                    <button class="pray-button" onclick="prayFor('{{ prayer.id }}', this)" aria-label="I prayed for this request">
+                        <span>🙏 I prayed</span>
                         <span class="pray-count" id="count-{{ prayer.id }}">{{ prayer.pray_count }}</span>
                     </button>
                 </div>
             </article>
             {% else %}
             <div class="flow-box" style="text-align: center; padding: 3rem; color: var(--text-muted);">
-                <p>No prayer requests are listed on the wall yet. Be the first to share one!</p>
+                <p>No prayer requests are listed on the wall yet. You can ask for prayer below.</p>
             </div>
             {% endfor %}
         </div>
 
-        <div class="flow-box" style="margin-top: 3rem; text-align: center;">
-            <h2>Need prayer?</h2>
-            <p style="color: var(--text-muted); margin-top: 0.5rem;">Generate a customized prayer with Athelstan and choose to share it on the wall.</p>
-            <a href="/" class="nav-item is-primary" style="display: inline-block; margin-top: 1rem;">Submit a Prayer Request &rarr;</a>
-        </div>
+        <section class="flow-box" id="ask-for-prayer" style="margin-top: 3rem;">
+            <h2>Ask for prayer</h2>
+            <p style="color: var(--text-muted); margin: 0.5rem 0 1rem;">A person reads each request before it appears here. The wall is public, so please leave out names, addresses and other private details.</p>
+            <form id="prayerForm" class="prayer-form">
+                <label for="prayerTitle">Short title (optional)</label>
+                <input id="prayerTitle" name="title" maxlength="80" autocomplete="off">
+                <label for="prayerRequest">Your request</label>
+                <textarea id="prayerRequest" name="request" rows="4" maxlength="600" required></textarea>
+                <button type="submit" class="nav-item is-primary">Send for review</button>
+                <p id="prayerStatus" role="status"></p>
+            </form>
+            <template id="careTemplate">{% include '_care.html' %}</template>
+        </section>
 
-        <footer class="site-footer flow-box" style="margin-top: 3rem;">
-            <div class="footer-links">
-                <a href="/" class="footer-link">Home</a>
-                <span class="separator">•</span>
-                <a href="/bible" class="footer-link">Read the Bible</a>
-                <span class="separator">•</span>
-                <a href="/devotional" class="footer-link">Daily Devotional</a>
-                <span class="separator">•</span>
-                <a href="/plans" class="footer-link">Study Plans</a>
-                <span class="separator">•</span>
-                <button type="button" class="footer-link footer-share-btn" data-share-site title="Share Athelstan">Share</button>
-            </div>
-            <div class="copyright">
-                &copy; 2025 Athelstan
-            </div>
-        </footer>
+        {% include '_footer.html' %}
     </div>
 
     <script>
@@ -223,17 +203,40 @@
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' }
             })
-            .then(res => res.json())
-            .then(data => {
-                if (data.success) {
-                    countSpan.textContent = data.pray_count;
-                }
+            .then(res => {
+                if (!res.ok) throw new Error('Status ' + res.status);
+                return res.json();
             })
+            .then(data => { countSpan.textContent = data.pray_count; })
             .catch(err => {
                 console.error('Error incrementing prayer count:', err);
                 button.classList.remove('clicked');
             });
         }
+
+        const prayerForm = document.getElementById('prayerForm');
+        prayerForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const status = document.getElementById('prayerStatus');
+            const button = prayerForm.querySelector('button');
+            button.disabled = true;
+            status.textContent = 'Sending…';
+            try {
+                const response = await fetch('/api/prayer-wall', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(Object.fromEntries(new FormData(prayerForm)))
+                });
+                const data = await response.json().catch(() => ({}));
+                if (!response.ok) throw new Error(data.error || 'Your request could not be sent. Please try again later.');
+                prayerForm.reset();
+                status.textContent = 'Thank you. Your request will appear once someone has read it.';
+                if (data.care) prayerForm.after(document.getElementById('careTemplate').content.cloneNode(true));
+            } catch (err) {
+                status.textContent = err instanceof TypeError ? 'We could not reach the site. Please check your connection and try again.' : err.message;
+            }
+            button.disabled = false;
+        });
     </script>
 </body>
 </html>
