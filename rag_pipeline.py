@@ -9,6 +9,7 @@ import os
 import chromadb
 import ollama
 from typing import Any, Dict, Iterator, List, Optional, Union
+from verse_search import QUESTION_LABEL, VerseSearch, read_suggestions
 from model_config import DEFAULT_EMBED_MODEL, DEFAULT_LLM_MODEL
 
 # Focus modes are soft leanings — Athelstan chooses form and length within the persona.
@@ -76,100 +77,45 @@ class BibleRAG:
                 # If neither exists, let it fail or handle gracefully
                 print("[!] Warning: Bible collection not found. Please run build_embeddings.py")
                 self.collection = None
+        self.search = VerseSearch(self.collection) if self.collection else None
         
-    def generate_query_embedding(self, query: str) -> List[float]:
-        """Return the embedding vector for the text. Raises when the model cannot be reached."""
-        response = self.ollama.embeddings(model=self.embedding_model, prompt=query, keep_alive=self.embed_keep_alive)
-        return list(response['embedding'])
+    def embed(self, texts: List[str]) -> List[List[float]]:
+        """Return an embedding vector for each text. Raises when the model cannot be reached."""
+        response = self.ollama.embed(model=self.embedding_model, input=texts, keep_alive=self.embed_keep_alive)
+        return [list(vector) for vector in response['embeddings']]
 
-    def retrieve_passages(self, query: str, version: str = None) -> List[Dict]:
-        """
-        Retrieve relevant Bible passages based on the query.
-        
-        Uses the embedding model to convert the query to a vector and finds
-        semantically similar passages in the ChromaDB collection.
+    def suggest(self, query: str):
+        """Ask the model what a fitting passage might say, and which ones it knows. Returns nothing if it fails."""
+        prompt = f'''A reader of a Bible study website wrote the text below. Find Bible passages for them.
+Reader: "{query}"
 
-        Args:
-            query: User's question
-            version: Optional Bible version to filter by (e.g., 'kjv', 'esv')
-            
-        Returns:
-            List[Dict[str, Any]]: A list of relevant passages. Each dictionary contains:
-                - text: The verse text.
-                - reference: Book Chapter:Verses.
-                - book: Book name.
-                - testament: Old or New Testament.
-                - chapter: Chapter number.
-                - verses: Verse range.
-                - source_path: Relative path to source file.
-                - distance: Vector distance score.
-                - relevance: Normalized relevance score (0-100).
-        """
-        if not self.collection:
-            return []
-
-        # Generate query embedding
-        query_embedding = self.generate_query_embedding(query)
-        
-        # Prepare filter
-        where_filter = {"version": version} if version else None
-
-        # Query the vector database
-        results = self.collection.query(
-            query_embeddings=[query_embedding],
-            n_results=self.top_k,
-            where=where_filter
-        )
-        distances = results['distances'][0] if results and 'distances' in results else []
-        normalized_scores = self._normalize_relevance(distances)
-        
-        # Format results
-        passages = []
-        if results and results['documents']:
-            for i in range(len(results['documents'][0])):
-                passages.append({
-                    'text': results['documents'][0][i],
-                    'reference': results['metadatas'][0][i]['reference'],
-                    'book': results['metadatas'][0][i]['book'],
-                    'testament': results['metadatas'][0][i]['testament'],
-                    'chapter': results['metadatas'][0][i].get('chapter'),
-                    'verses': results['metadatas'][0][i].get('verses'),
-                    'source_path': results['metadatas'][0][i].get('source_path'),
-                    'version': results['metadatas'][0][i].get('version', 'kjv'),
-                    'distance': results['distances'][0][i] if 'distances' in results else 0,
-                    'relevance': normalized_scores[i] if normalized_scores else None
-                })
-        
-        return passages
-    
-    def _normalize_relevance(self, distances: List[float]) -> List[float]:
-        """
-        Convert raw vector distances into a relative 0-100 relevance score.
-
-        This helps the UI display confidence without exposing raw distance metrics.
-        Lower distance means higher relevance.
-
-        Args:
-            distances: A list of float distances from ChromaDB.
-
-        Returns:
-            List[float]: A list of normalized scores from 0.0 to 100.0.
-        """
-        if not distances:
-            return []
+Write exactly 6 lines and nothing else:
+Lines 1 to 3: a short sentence in plain modern English that a fitting Bible verse might say.
+Lines 4 to 6: the reference of a well-known passage that speaks to this, like "John 3:16-17".'''
         try:
-            min_distance = min(distances)
-            max_distance = max(distances)
-            if max_distance == min_distance:
-                return [100.0 for _ in distances]
-            scores = []
-            for value in distances:
-                normalized = 1 - ((value - min_distance) / (max_distance - min_distance))
-                scores.append(round(max(0.0, min(1.0, normalized)) * 100, 1))
-            return scores
-        except Exception:
+            reply = self.ollama.generate(model=self.llm_model, prompt=prompt, think=False,
+                                         keep_alive=self.llm_keep_alive,
+                                         options={'temperature': 0, 'num_predict': 160})
+            return read_suggestions(reply['response'] or '')
+        except Exception as e:
+            print(f"[!] Search suggestions failed, searching without them: {type(e).__name__}", flush=True)
+            return [], []
+
+    def retrieve_passages(self, query: str, version: str = None, suggest: bool = True) -> List[Dict]:
+        """
+        Return the passages that best fit the query, best first, in the given translation.
+
+        With suggest, the model first proposes wording and references to look for. This takes a few seconds
+        and helps most when someone describes a feeling. The model only steers the search: the text always
+        comes from the stored Bible. Each passage has text, reference, book, testament, chapter, verses,
+        source_path, version and relevance (0-100).
+        """
+        if not self.search:
             return []
-    
+        sentences, references = self.suggest(query) if suggest else ([], [])
+        vectors = self.embed([query, QUESTION_LABEL + query, *sentences])
+        return self.search.find(vectors[:2], version or 'kjv', self.top_k, vectors[2:], references)
+
     def _normalize_mode(self, mode: Optional[str]) -> str:
         """
         Map a provided mode string to a supported key in MODE_INSTRUCTIONS.

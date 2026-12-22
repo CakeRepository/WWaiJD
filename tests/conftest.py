@@ -48,7 +48,8 @@ def clean_site(monkeypatch):
     monkeypatch.setattr(site, 'DEFAULT_VERSION', 'kjv')
     monkeypatch.setattr(site, 'INSPIRING_VERSES', [('2 Timothy', 1, 7)])
     monkeypatch.setattr(site, 'writer', background.BackgroundWriter())
-    ollama.state.update(fail=False, delay=0.0, reply=ollama.REPLY, prompts=[], silent=0, embeds=0, done_reason='stop')
+    ollama.state.update(fail=False, delay=0.0, reply=ollama.REPLY, prompts=[], silent=0, embeds=0, done_reason='stop',
+                        suggestions='', suggest_prompts=[])
     for name in ('ai_limit', 'search_limit', 'post_limit', 'pray_limit'):
         getattr(site, name)._hits.clear()
     with database.connect() as conn:

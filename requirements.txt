@@ -3,6 +3,7 @@ flask==3.1.2
 waitress==3.0.2
 chromadb==1.5.5
 ollama==0.6.1
+numpy>=2.0
 Markdown==3.10.2
 nh3==0.3.8
 

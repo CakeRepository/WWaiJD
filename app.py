@@ -480,7 +480,7 @@ def search_bible():
     query = text_field(json_body(), 'query', 'Search', MAX_QUESTION)
 
     def work():
-        passages = rag.retrieve_passages(query, version=DEFAULT_VERSION)
+        passages = rag.retrieve_passages(query, version=DEFAULT_VERSION, suggest=False)
         return {'passages': passages, 'count': len(passages)}
     return _blocking('search', work)
 
