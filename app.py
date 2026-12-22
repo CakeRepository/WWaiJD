@@ -773,7 +773,8 @@ def write_topic(slug: str, name: str, request_id: str):
     with request_queue.slot(only_if_idle=True) as waited, tracing.ai_job('topic', waited, request_id):
         passages = database.get_topic_passages(slug)
         if not passages:
-            passages = rag.retrieve_passages(name, version=DEFAULT_VERSION)
+            # A bare word like "anger" mostly finds God's anger, not help with one's own.
+            passages = rag.retrieve_passages(f'What does the Bible teach us about {name}?', version=DEFAULT_VERSION)
             if not passages:
                 raise RuntimeError('no passages found')
             database.save_topic_passages(slug, passages)
