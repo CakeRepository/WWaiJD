@@ -112,6 +112,7 @@ wwaijd/
 ├── queue_manager.py          # One AI job at a time, with a bounded waiting line
 ├── background.py             # Writes topic overviews and devotionals off the page request
 ├── safety.py                 # Input checks, safe Markdown, rate limits, care note
+├── verse_search.py           # Finds passages by meaning across all translations
 ├── tracing.py                # Request IDs and the traffic log
 ├── traffic_report.py         # Reads the traffic log
 ├── moderate_prayers.py       # Approve or delete prayer requests
@@ -144,13 +145,21 @@ wwaijd/
 ## 🎯 How It Works
 
 1. **User asks a question** → "What should I do when someone wrongs me?"
-2. **Embedding generation** → Question converted to vector using Gemma
-3. **Semantic search** → ChromaDB finds 5 most relevant Bible passages
+2. **Suggestions** → Gemma 4 proposes wording and references to look for. They only steer the search.
+3. **Verse search** → The question is matched against every translation at once, and the best 5 passages come back in the reader's own
 4. **Context building** → Passages formatted with references
 5. **AI response** → Gemma 4 e2b generates a scholarly answer as Athelstan
 6. **Display** → Answer shown with scripture references for transparency
 
 ## 🛠️ Running the site
+
+### Check how well verse search works
+
+```bash
+python measure_search.py           # how often it finds well-known passages
+```
+
+Run it before and after changing the search. The site loads all passage vectors at startup (about 300 MB of memory).
 
 ### See who visited and what used the AI
 
