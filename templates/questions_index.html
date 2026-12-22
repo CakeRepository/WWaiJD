@@ -6,7 +6,6 @@
 
     <title>Community Bible Questions Archive - Page {{ page }} | Athelstan</title>
     <meta name="description" content="Browse spiritual and Bible questions asked by the community, with answers and scripture references from Athelstan. Free Christian study resources.">
-    <meta name="keywords" content="bible questions, christian Q&A, bible answers, ask bible assistant, spiritual questions, scripture search">
     <link rel="canonical" href="https://wwaijd.org/questions{% if page > 1 %}/page/{{ page }}{% endif %}">
 
     <!-- Open Graph / Facebook -->
@@ -58,8 +57,9 @@
     }
     </script>
 
+    {% include '_icons.html' %}
     <link rel="stylesheet" href="/static/style.css">
-    <script src="/static/script.js"></script>
+    <script src="/static/site.js" defer></script>
     <style>
         .questions-container {
             max-width: 950px;
@@ -123,26 +123,7 @@
 </head>
 <body>
     <div class="questions-container">
-        <!-- Site Header Navigation Box -->
-        <header class="site-header flow-box">
-            <a href="/" class="header-brand">
-                <span class="header-brand-icon">✝️</span>
-                <span>Athelstan</span>
-            </a>
-
-            <nav class="header-nav">
-                <a href="/" class="nav-item is-primary">💬 Ask Athelstan</a>
-                <a href="/bible" class="nav-item is-primary">📖 Read Bible</a>
-                <a href="/devotional" class="nav-item">🔥 Devotional</a>
-                <a href="/prayers" class="nav-item">🙏 Prayer Wall</a>
-                <a href="/plans" class="nav-item">📚 Plans</a>
-                <a href="/topics" class="nav-item">🏷️ Topics</a>
-            </nav>
-
-            <button type="button" id="themeToggleBtn" onclick="toggleTheme()" class="theme-toggle-btn" title="Toggle Kindle Paperwhite mode">
-                📖 Paperwhite
-            </button>
-        </header>
+        {% set active = '' %}{% include '_header.html' %}
 
         <div class="flow-box" style="text-align: center; margin-bottom: 2rem;">
             <h1>Bible Questions Archive</h1>
@@ -183,20 +164,7 @@
             <a href="/" class="nav-item is-primary" style="display: inline-block; margin-top: 1rem;">Ask Athelstan &rarr;</a>
         </div>
 
-        <footer class="site-footer flow-box" style="margin-top: 3rem;">
-            <div class="footer-links">
-                <a href="/" class="footer-link">Home</a>
-                <span class="separator">•</span>
-                <a href="/bible" class="footer-link">Read the Bible</a>
-                <span class="separator">•</span>
-                <a href="/devotional" class="footer-link">Daily Devotional</a>
-                <span class="separator">•</span>
-                <button type="button" class="footer-link footer-share-btn" data-share-site title="Share Athelstan">Share</button>
-            </div>
-            <div class="copyright">
-                &copy; 2025 Athelstan
-            </div>
-        </footer>
+        {% include '_footer.html' %}
     </div>
 </body>
 </html>

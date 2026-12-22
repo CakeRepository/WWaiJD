@@ -399,3 +399,8 @@ body.night-mode .verse-link:hover .verse-number {
     color: var(--accent-dark);
 }
 
+
+/* Keep the translation menu on the screen on phones. */
+@media (max-width: 768px) {
+    .version-menu, .version-dropdown.open .version-menu { left: auto; right: 0; transform: none; max-width: calc(100vw - 60px); }
+}

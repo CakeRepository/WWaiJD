@@ -14,39 +14,34 @@
     <meta name="robots" content="index, follow">
     <title>{{ title }}</title>
     <meta name="description" content="{{ description }}">
-    <meta name="keywords" content="bible passage, bible verse, scripture, KJV, King James Bible, bible reading, biblical text, holy scripture, {{ book }}, {{ book }} {{ chapter }}:{{ verse }}">
     <link rel="canonical" href="{{ canonical_url }}">
 
+    {% include '_icons.html' %}
     <link rel="stylesheet" href="/static/style.css">
     <link rel="stylesheet" href="/static/passage.css">
-    <script src="/static/script.js"></script>
+    <script src="/static/site.js" defer></script>
 
     <!-- Schema.org Structured Data -->
     <script type="application/ld+json">
-    {{ schema_json | safe }}
+    {{ schema | tojson }}
     </script>
 </head>
 <body>
     <div class="passage-wrapper">
+        {% set active = 'bible' %}{% include '_header.html' %}
         <header class="passage-header flow-box" style="margin-bottom: 24px;">
-            <div class="header-top">
-                <a href="/" class="home-icon" title="Home">🏠</a>
-                <button type="button" id="themeToggleBtn" onclick="toggleTheme()" class="theme-toggle-btn" title="Toggle Kindle Paperwhite mode">
-                    📖 Paperwhite
-                </button>
-            </div>
             <h1>{{ book }} {{ chapter }}:{{ verse }}</h1>
             <div style="display: flex; align-items: center; justify-content: center; gap: 10px;">
                 <p class="passage-subtitle" style="margin: 0;">{{ version_name }}</p>
 
                 <div class="version-dropdown" id="versionDropdown">
-                    <button class="version-btn" type="button" onclick="toggleVersionMenu(event)" aria-label="Select Bible Version">
+                    <button class="version-btn" type="button" aria-haspopup="true" aria-label="Select Bible Version">
                         <span class="current-version">{{ version|upper }}</span>
                         <span class="dropdown-arrow">▼</span>
                     </button>
-                    <div class="version-menu" role="menu">
+                    <div class="version-menu">
                         {% for v in available_versions %}
-                        <a href="/bible/{{ v.code }}/{{ book }}/{{ chapter }}/{{ verse }}" class="version-option {% if version == v.code %}active{% endif %}" role="menuitem">
+                        <a href="/bible/{{ v.code }}/{{ book }}/{{ chapter }}/{{ verse }}" class="version-option {% if version == v.code %}active{% endif %}">
                             <span class="version-code">{{ v.short }}</span>
                             <span class="version-name">{{ v.name }}</span>
                         </a>
@@ -81,24 +76,7 @@
             </div>
         </main>
 
-        <footer class="passage-footer flow-box" style="margin-top: 24px;">
-            <a href="/" class="back-link">← Return to Athelstan</a>
-        </footer>
+        {% include '_footer.html' %}
     </div>
-
-    <script>
-        function toggleVersionMenu(e) {
-            e.stopPropagation();
-            const dropdown = document.getElementById('versionDropdown');
-            dropdown.classList.toggle('open');
-        }
-
-        document.addEventListener('click', (e) => {
-            const dropdown = document.getElementById('versionDropdown');
-            if (dropdown && dropdown.classList.contains('open') && !dropdown.contains(e.target)) {
-                dropdown.classList.remove('open');
-            }
-        });
-    </script>
 </body>
 </html>

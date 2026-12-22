@@ -6,7 +6,6 @@
 
     <title>Daily Devotional & Verse of the Day | Athelstan</title>
     <meta name="description" content="Read today's Verse of the Day with a compassionate Bible devotional reflection and guided prayer from Athelstan. Start your daily scripture habit.">
-    <meta name="keywords" content="daily devotional, verse of the day, daily scripture reflection, christian devotional, bible prayer, daily christian reading">
     <link rel="canonical" href="https://wwaijd.org/devotional">
 
     <!-- Open Graph / Facebook -->
@@ -62,8 +61,9 @@
     }
     </script>
 
+    {% include '_icons.html' %}
     <link rel="stylesheet" href="/static/style.css">
-    <script src="/static/script.js"></script>
+    <script src="/static/site.js" defer></script>
     <style>
         .devo-container {
             max-width: 900px;
@@ -170,33 +170,14 @@
 </head>
 <body>
     <div class="devo-container">
-        <!-- Site Header Navigation Box -->
-        <header class="site-header flow-box">
-            <a href="/" class="header-brand">
-                <span class="header-brand-icon">✝️</span>
-                <span>Athelstan</span>
-            </a>
-
-            <nav class="header-nav">
-                <a href="/" class="nav-item is-primary">💬 Ask Athelstan</a>
-                <a href="/bible" class="nav-item is-primary">📖 Read Bible</a>
-                <a href="/devotional" class="nav-item is-primary is-active">🔥 Devotional</a>
-                <a href="/prayers" class="nav-item">🙏 Prayer Wall</a>
-                <a href="/plans" class="nav-item">📚 Plans</a>
-                <a href="/topics" class="nav-item">🏷️ Topics</a>
-            </nav>
-
-            <button type="button" id="themeToggleBtn" onclick="toggleTheme()" class="theme-toggle-btn" title="Toggle Kindle Paperwhite mode">
-                📖 Paperwhite
-            </button>
-        </header>
+        {% set active = 'devotional' %}{% include '_header.html' %}
 
         <div class="flow-box" style="text-align: center; margin-bottom: 2rem;">
             <h1>Daily Devotional</h1>
             <div class="devo-date">{{ today_formatted }}</div>
             
             <div class="streak-badge" id="streakBadge" style="display: none;">
-                🔥 <span id="streakCount">1</span>-day study streak
+                🔥 <span><span id="streakCount">1</span>-day study streak</span>
             </div>
         </div>
 
@@ -204,19 +185,25 @@
             <section class="verse-section">
                 <h2>Verse of the Day</h2>
                 <blockquote class="verse-text">"{{ devotional.verse_text }}"</blockquote>
-                <a href="/bible/{{ devotional.verse_ref.split(' ')[0] }}/{{ devotional.verse_ref.split(' ')[1].split(':')[0] }}#{{ devotional.verse_ref.split(':')[1] }}" class="verse-ref">
+                <a href="{{ verse_url }}" class="verse-ref">
                     — {{ devotional.verse_ref }}
                 </a>
             </section>
 
-            <section class="reflection-section">
-                {{ devotional.reflection.replace('\n\n', '</p><p>') | safe }}
-            </section>
+            {% if devotional.reflection %}
+            <section class="reflection-section">{{ reflection_html }}</section>
 
             <section class="prayer-section">
                 <h3>Closing Prayer</h3>
-                <p style="margin: 0;">{{ devotional.prayer }}</p>
+                {{ prayer_html }}
             </section>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 1.5rem;">The reflection and prayer were written by AI. The verse is from the King James Version.</p>
+            {% else %}
+            <section class="reflection-section">
+                <p>Today's reflection is still being written. Please come back in a few minutes.</p>
+                <p>Until then, read the verse slowly. What does it say about God? What would change today if you trusted it?</p>
+            </section>
+            {% endif %}
         </main>
 
         <div class="actions-row">
@@ -224,22 +211,7 @@
             <a href="/prayers" class="nav-item">Visit Prayer Wall &rarr;</a>
         </div>
 
-        <footer class="site-footer flow-box" style="margin-top: 3rem;">
-            <div class="footer-links">
-                <a href="/" class="footer-link">Home</a>
-                <span class="separator">•</span>
-                <a href="/bible" class="footer-link">Read the Bible</a>
-                <span class="separator">•</span>
-                <a href="/plans" class="footer-link">Study Plans</a>
-                <span class="separator">•</span>
-                <a href="/prayers" class="footer-link">Prayer Wall</a>
-                <span class="separator">•</span>
-                <button type="button" class="footer-link footer-share-btn" data-share-site title="Share Athelstan">Share</button>
-            </div>
-            <div class="copyright">
-                &copy; 2025 Athelstan
-            </div>
-        </footer>
+        {% include '_footer.html' %}
     </div>
 
     <script>

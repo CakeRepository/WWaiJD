@@ -4,7 +4,7 @@
  * Powered by Three.js
  */
 
-document.addEventListener('DOMContentLoaded', () => {
+(() => {
     const canvas = document.getElementById('hopeCanvas');
     if (!canvas) return;
 
@@ -544,8 +544,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function playHarmonicChime(baseFreq = 528) {
         if (document.body.classList.contains('paperwhite-mode')) return;
-        if (localStorage.getItem('wwaijd_ambient_sound') === 'muted') return;
-        if (typeof window.isAmbientSoundMuted === 'function' && window.isAmbientSoundMuted()) return;
+        if (window.isAmbientSoundMuted()) return;
         try {
             if (!audioCtx) {
                 audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -648,7 +647,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function updatePathways() {
-        lines.forEach(l => scene.remove(l));
+        lines.forEach(l => {
+            scene.remove(l);
+            l.geometry.dispose();
+            l.material.dispose();
+        });
         lines = [];
 
         if (activePhase === 0) return;
@@ -695,6 +698,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function animate() {
         requestAnimationFrame(animate);
+        if (document.body.classList.contains('paperwhite-mode')) return; // The canvas is hidden
 
         const delta = clock.getDelta();
         const time = clock.getElapsedTime();
@@ -937,4 +941,4 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Initialize scene
     initThreeJS();
-});
+})();

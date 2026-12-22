@@ -14,7 +14,6 @@
     <meta name="robots" content="index, follow">
     <title>{{ title }} | Athelstan</title>
     <meta name="description" content="{{ description }}">
-    <meta name="keywords" content="bible question, Athelstan, christian advice, bible study, {{ question }}">
     <link rel="canonical" href="{{ canonical_url }}">
 
     <!-- Open Graph / Facebook -->
@@ -33,65 +32,11 @@
     <meta name="twitter:image" content="https://wwaijd.org/img/wwaijd-metaimage.png">
 
     <!-- Schema.org JSON-LD Structured Data (QAPage) -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "QAPage",
-          "@id": "{{ canonical_url }}#webpage",
-          "url": "{{ canonical_url }}",
-          "name": "{{ title|replace('\"', '\\\"') }}",
-          "mainEntity": {
-            "@type": "Question",
-            "name": "{{ question|replace('\"', '\\\"') }}",
-            "text": "{{ question|replace('\"', '\\\"') }}",
-            "answerCount": 1,
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "{{ description|replace('\"', '\\\"') }}",
-              "url": "{{ canonical_url }}"
-            }
-          }
-        },
-        {
-          "@type": "BreadcrumbList",
-          "@id": "{{ canonical_url }}#breadcrumb",
-          "itemListElement": [
-            {
-              "@type": "ListItem",
-              "position": 1,
-              "name": "Home",
-              "item": "https://wwaijd.org/"
-            },
-            {
-              "@type": "ListItem",
-              "position": 2,
-              "name": "Questions Archive",
-              "item": "https://wwaijd.org/questions"
-            },
-            {
-              "@type": "ListItem",
-              "position": 3,
-              "name": "{{ question[:30]|replace('\"', '\\\"') }}...",
-              "item": "{{ canonical_url }}"
-            }
-          ]
-        }
-      ]
-    }
-    </script>
+    <script type="application/ld+json">{{ schema | tojson }}</script>
     
-    <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
-    <link rel="icon" type="image/png" sizes="32x32" href="/static/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/static/favicon-16x16.png">
-    <link rel="shortcut icon" href="/static/favicon.ico">
-    <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png">
-    
+    {% include '_icons.html' %}
     <link rel="stylesheet" href="/static/style.css">
-    <link rel="stylesheet" href="/static/passage.css">
-    <script src="/static/script.js"></script>
+    <script src="/static/site.js" defer></script>
     <style>
         .share-container {
             max-width: 950px;
@@ -144,14 +89,7 @@
 </head>
 <body>
     <div class="passage-wrapper">
-        <header class="passage-header flow-box" style="margin-bottom: 24px;">
-            <div class="header-top">
-                <a href="/" class="home-icon" title="Home">🏠</a>
-                <button type="button" id="themeToggleBtn" onclick="toggleTheme()" class="theme-toggle-btn" title="Toggle Kindle Paperwhite mode">
-                    📖 Paperwhite
-                </button>
-            </div>
-        </header>
+        {% set active = '' %}{% include '_header.html' %}
 
         <main class="share-container">
             <article class="question-card flow-box">
@@ -164,23 +102,25 @@
 
             <article class="answer-card flow-box">
                 <div class="answer-content">
-                    {{ answer_html | safe }}
+                    {{ answer_html }}
                 </div>
             </article>
 
             {% if passages %}
             <section class="passages-card flow-box" style="margin-bottom: 1.5rem;">
-                <h3 style="color: var(--accent); margin-bottom: 1rem;">Biblical References</h3>
+                <h2 style="color: var(--accent); font-size: 1.17rem; margin-bottom: 1rem;">Biblical References</h2>
                 <div class="passages-list">
                     {% for passage in passages %}
                     <div class="passage-item">
-                        <a href="/bible/{{ passage.book }}/{{ passage.chapter }}" class="passage-ref">{{ passage.reference }}</a>
+                        <a href="/bible/{{ passage.book|urlencode }}/{{ passage.chapter }}" class="passage-ref">{{ passage.reference }}</a>
                         <div class="passage-text" style="font-family: var(--font-serif);">{{ passage.text }}</div>
                     </div>
                     {% endfor %}
                 </div>
             </section>
             {% endif %}
+
+            <p style="color: var(--text-muted);">This answer was written by AI, which can be wrong, and was shared by a visitor. Check it against Scripture and people you trust.</p>
 
             <div class="flow-box" style="text-align: center; margin-top: 2rem;">
                 <h2>Have your own question?</h2>
@@ -189,11 +129,7 @@
             </div>
         </main>
 
-        <footer class="passage-footer flow-box" style="margin-top: 24px; display: flex; justify-content: center; gap: 15px;">
-            <a href="/" class="back-link">← Return to Home</a>
-            <span class="separator">•</span>
-            <a href="/questions" class="back-link">📖 Browse All Questions</a>
-        </footer>
+        {% include '_footer.html' %}
     </div>
 </body>
 </html>

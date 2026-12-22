@@ -1,0 +1,14 @@
+<footer class="site-footer flow-box"{% if active != 'ask' %} style="margin-top: 3rem;"{% endif %}>
+    <div class="footer-links">
+        <a href="/bible" class="footer-link">Read the Bible</a>
+        <span class="separator" aria-hidden="true">•</span>
+        <a href="/questions" class="footer-link">Shared Questions</a>
+        <span class="separator" aria-hidden="true">•</span>
+        <a href="/how-it-works" class="footer-link">How It Works</a>
+        <span class="separator" aria-hidden="true">•</span>
+        <a href="/privacy" class="footer-link">Privacy</a>
+        <span class="separator" aria-hidden="true">•</span>
+        <button type="button" class="footer-link footer-share-btn" data-share-site title="Share Athelstan">Share</button>
+    </div>
+    {% if active != 'ask' %}<div class="copyright">Athelstan is an AI study helper. It is not Jesus, a pastor or a counselor.</div>{% endif %}
+</footer>

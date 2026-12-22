@@ -1,0 +1,14 @@
+<header class="site-header flow-box">
+    <a href="/" class="header-brand">
+        <img src="/static/favicon.svg" alt="" class="header-brand-svg-logo" width="28" height="28">
+        <span>Athelstan</span>
+    </a>
+    <nav class="header-nav" aria-label="Main">
+        {% for key, href, label in [
+            ('ask', '/', '💬 Ask Athelstan'), ('bible', '/bible', '📖 Read Bible'),
+            ('devotional', '/devotional', '🔥 Devotional'), ('prayers', '/prayers', '🙏 Prayer Wall'),
+            ('plans', '/plans', '📚 Plans'), ('topics', '/topics', '🏷️ Topics')] %}
+        <a href="{{ href }}" class="nav-item{% if key == active %} is-primary is-active{% endif %}"{% if key == active %} aria-current="page"{% endif %}>{{ label }}</a>
+        {% endfor %}
+    </nav>
+</header>

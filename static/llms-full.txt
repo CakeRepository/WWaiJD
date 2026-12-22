@@ -6,7 +6,7 @@
 
 ## About Athelstan
 
-Athelstan (WWAIJD) is a web-based Bible study companion and scripture search engine for Bible school learners and seekers. The assistant is named Athelstan—a doctorate-level Bible scholar persona inspired by Æthelstan (https://en.wikipedia.org/wiki/%C3%86thelstan), the Anglo-Saxon king remembered as a patron of learning—not a religious impersonation of Jesus.
+Athelstan (WWAIJD) is a web-based Bible study companion and scripture search engine for Bible school learners and seekers. The assistant is named Athelstan—an AI study helper named after Æthelstan (https://en.wikipedia.org/wiki/%C3%86thelstan), the Anglo-Saxon king remembered as a patron of learning—not a religious impersonation of Jesus.
 
 The platform combines vector embedding retrieval (ChromaDB), structured Bible databases, and Large Language Models (LLMs) to provide responses grounded directly in Holy Scripture.
 
@@ -25,11 +25,11 @@ The platform combines vector embedding retrieval (ChromaDB), structured Bible da
 ### 1. Ask Athelstan (Interactive Q&A)
 - **URL**: https://wwaijd.org/
 - **Description**: Users input any life question, personal struggle, or theological query. The system searches vector embeddings of the Old and New Testaments to retrieve the most relevant verses, providing an answer with explicit scripture citations.
-- **Tone Options**: Balanced, Comfort, Clarity, Challenge, Blessing.
+- **Tone Options**: Balanced, Comfort, Clarity, Challenge.
 
 ### 2. Online Bible Reader
 - **URL**: https://wwaijd.org/bible
-- **Description**: Read full chapters and verses across Old Testament and New Testament books. Supports multiple translations including King James Version (KJV), Berean Standard Bible (BSB), and World English Bible (WEB).
+- **Description**: Read full chapters and verses across Old Testament and New Testament books. Supports multiple translations including the King James Version (KJV) and World English Bible (WEB).
 - **Example Passage Route**: `https://wwaijd.org/bible/kjv/John/3`
 
 ### 3. Daily Devotional & Verse of the Day
@@ -38,7 +38,7 @@ The platform combines vector embedding retrieval (ChromaDB), structured Bible da
 
 ### 4. Community Prayer Wall
 - **URL**: https://wwaijd.org/prayers
-- **Description**: Public wall for sharing anonymous prayer requests and allowing community members to offer prayers for one another.
+- **Description**: Public wall of prayer requests. A person reads each request before it appears.
 
 ### 5. Topical Bible Studies
 - **URL**: https://wwaijd.org/topics

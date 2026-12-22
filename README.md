@@ -1,6 +1,6 @@
 # Athelstan (WWAIJD)
 
-An AI-powered Bible school study companion that answers questions with scripture using RAG (Retrieval Augmented Generation). Ask Athelstan—a doctorate-level Bible scholar persona inspired by [Æthelstan](https://en.wikipedia.org/wiki/%C3%86thelstan)—and receive clear, biblically grounded guidance with verse citations.
+An AI Bible study helper that answers questions from Scripture using RAG (Retrieval Augmented Generation) and shows the passages it used. It is named after [Æthelstan](https://en.wikipedia.org/wiki/%C3%86thelstan), a king remembered as a patron of learning. It says plainly that it is a program: not Jesus, a pastor or a counselor.
 
 ## ✨ Features
 
@@ -107,32 +107,21 @@ curl -X POST http://localhost:5000/api/ask-stream \
 
 ```
 wwaijd/
-├── app.py                    # Main Flask web server with API endpoints
-├── rag_pipeline.py           # RAG implementation (retrieval + generation)
-├── build_embeddings.py       # Processes Bible and creates vector database
-├── download_bibles.py        # Script to download Bible versions from GitHub
-├── json_bible_utils.py       # JSON Bible file utilities
-├── bible_utils.py            # Bible data handling (JSON + legacy MD support)
-├── startup_check.py          # Validates prerequisites and setup
-├── generate_favicons.py      # Generates favicon images
-├── database.py               # SQLite database for shared conversations
-├── requirements.txt          # Python dependencies
-├── setup.ps1                 # Windows PowerShell setup script
-├── README.md                 # This file
-├── SETUP.md                  # Detailed setup instructions
-├── QUICKREF.md               # Quick reference commands
-├── PROJECT_COMPLETE.md       # Project documentation
-├── static/                   # Frontend files
-│   ├── index.html            # Main web interface
-│   ├── style.css             # Main page styling
-│   ├── script.js             # Main page logic
-│   ├── bible.html            # Bible reader interface
-│   ├── bible.css             # Bible reader styling
-│   ├── bible.js              # Bible reader logic
-│   ├── passage.html          # Individual passage viewer
-│   ├── passage.css           # Passage styling
-│   ├── passage.js            # Passage logic
-│   └── [favicons]            # Favicon files
+├── app.py                    # Flask pages and API
+├── rag_pipeline.py           # Finds passages, builds prompts, talks to Ollama
+├── queue_manager.py          # One AI job at a time, with a bounded waiting line
+├── background.py             # Writes topic overviews and devotionals off the page request
+├── safety.py                 # Input checks, safe Markdown, rate limits, care note
+├── tracing.py                # Request IDs and the traffic log
+├── traffic_report.py         # Reads the traffic log
+├── moderate_prayers.py       # Approve or delete prayer requests
+├── database.py               # SQLite: shares, prayers, topics, devotionals, visits
+├── bible_utils.py, json_bible_utils.py
+├── build_embeddings.py, download_bibles.py, startup_check.py, setup.ps1
+├── templates/                # Pages; files starting with _ are shared parts
+├── static/site.js            # Every page: reading mode, sharing, menus
+├── static/script.js          # The chat on the home page
+├── tests/                    # pytest suite, with stand-ins for Ollama and ChromaDB
 ├── bible-data/               # Bible data directory
 │   └── json/                 # JSON Bible versions
 │       ├── kjv.json          # King James Version
@@ -161,11 +150,56 @@ wwaijd/
 5. **AI response** → Gemma 4 e2b generates a scholarly answer as Athelstan
 6. **Display** → Answer shown with scripture references for transparency
 
+## 🛠️ Running the site
+
+### See who visited and what used the AI
+
+Every page request and AI job is one JSON line in `logs/traffic.jsonl`. It holds no IP addresses, query strings or questions.
+
+```bash
+python traffic_report.py              # the last 24 hours
+python traffic_report.py --ai         # each AI job, and the visit that started it
+python traffic_report.py --id CODE    # one request; CODE is on error pages and in X-Request-ID
+```
+
+### Review prayer requests
+
+New requests stay hidden until someone approves them.
+
+```bash
+python moderate_prayers.py                # list waiting requests
+python moderate_prayers.py wall           # list requests already public
+python moderate_prayers.py approve ID
+python moderate_prayers.py delete ID
+```
+
+### Settings (environment variables)
+
+| Name | Default | Purpose |
+|------|---------|---------|
+| `WWAIJD_PORT` | `5000` | Port to listen on |
+| `WWAIJD_SITE_URL` | `https://wwaijd.org` | Address used in links and sitemaps |
+| `WWAIJD_TRUSTED_PROXY` | `127.0.0.1` | Address of the reverse proxy whose `X-Forwarded-For` is believed |
+| `WWAIJD_DB` | `wwaijd.db` | Database file |
+| `WWAIJD_LOG_DIR` | `logs` | Where the traffic log goes |
+
+If the proxy runs on another machine and `WWAIJD_TRUSTED_PROXY` does not match it, every visitor shares the proxy's address.
+
+### Update a running copy
+
+Back up `wwaijd.db`, pull, run `pip install -r requirements.txt` (there are new packages), then restart `app.py`. New database tables and columns are added at startup. Topic pages gather their verses on the first visit after the update. Requests that were on the prayer wall before reviews existed stay there, so read them once with `python moderate_prayers.py wall`.
+
+### Tests
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest
+python tests/demo_server.py    # the site with a stand-in AI, on port 5055
+```
+
 ## 📚 Additional Documentation
 
 - **[SETUP.md](SETUP.md)** - Detailed installation and setup guide
-- **[QUICKREF.md](QUICKREF.md)** - Quick reference commands and troubleshooting
-- **[PROJECT_COMPLETE.md](PROJECT_COMPLETE.md)** - Comprehensive project documentation
 
 ## 🐛 Troubleshooting
 
@@ -174,14 +208,14 @@ wwaijd/
 | "Ollama not running" | Start Ollama application |
 | "Model not found" | Run `ollama pull embeddinggemma` and `ollama pull gemma4:e2b` |
 | "Vector DB not found" | Run `python build_embeddings.py` |
-| Port 5000 in use | Change port in `app.py` (line 455) |
+| Port 5000 in use | Set the `WWAIJD_PORT` environment variable |
 | Slow first response | Models loading into memory (normal) |
 
 Run `python startup_check.py` to diagnose setup issues.
 
 ## 🙏 About
 
-This project demonstrates how AI can be used to make ancient wisdom more accessible and provide spiritual guidance grounded in scripture. All responses are based on actual Bible passages, ensuring theological accuracy and transparency.
+This project demonstrates how AI can be used to make ancient wisdom more accessible and provide spiritual guidance grounded in scripture. Answers are written from retrieved Bible passages, which are shown so readers can check them. The model can still be wrong.
 
 ## 👨‍💻 Author
 

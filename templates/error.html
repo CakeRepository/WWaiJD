@@ -1,0 +1,9 @@
+{% extends '_page.html' %}
+{% block title %}{{ title }}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<h1>{{ title }}</h1>
+<p>{{ message }}</p>
+<p style="margin: 1.5rem 0;"><a href="/" class="nav-item is-primary">Ask Athelstan</a> <a href="/bible" class="nav-item">Read the Bible</a></p>
+{% if request_id %}<p style="color: var(--text-muted); font-size: 0.9rem;">If you report this, please include the code {{ request_id }}.</p>{% endif %}
+{% endblock %}

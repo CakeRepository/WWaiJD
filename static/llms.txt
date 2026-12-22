@@ -1,11 +1,11 @@
 # Athelstan (WWAIJD)
 
-> Athelstan is a free, non-denominational AI-powered Bible study platform. Named for a doctorate-level scripture scholar inspired by Æthelstan (https://en.wikipedia.org/wiki/%C3%86thelstan)—patron of learning—it provides scripture-grounded answers to life questions, interactive Bible passage reading, daily devotionals, community prayer support, and topical scripture guides.
+> Athelstan is a free, non-denominational AI-powered Bible study platform. It is an AI program named after Æthelstan (https://en.wikipedia.org/wiki/%C3%86thelstan), a king remembered as a patron of learning. It provides scripture-grounded answers to life questions, interactive Bible passage reading, daily devotionals, community prayer support, and topical scripture guides.
 
 ## Overview & Core Capabilities
 
 - [Ask Athelstan](https://wwaijd.org/): Interactive Bible Q&A assistant retrieving relevant verses (RAG pipeline) with scholarly, scripture-grounded guidance.
-- [Read Holy Bible](https://wwaijd.org/bible): Full online access to Old Testament and New Testament scripture across multiple translations (KJV, BSB, WEB, etc.).
+- [Read Holy Bible](https://wwaijd.org/bible): Full online access to Old Testament and New Testament scripture across multiple translations (KJV, WEB and others).
 - [Daily Devotional](https://wwaijd.org/devotional): Daily Verse of the Day with a reflection, guided prayer, and daily reading streak tracker.
 - [Community Prayer Wall](https://wwaijd.org/prayers): Anonymous community prayer requests wall where users can request and offer prayers.
 - [Spiritual Study Plans](https://wwaijd.org/plans): Multi-day guided reading modules focusing on hope, peace, faith, and spiritual growth.

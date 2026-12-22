@@ -1,0 +1,34 @@
+{% extends '_page.html' %}
+{% block title %}How It Works{% endblock %}
+{% block meta %}<meta name="description" content="How Athelstan finds Bible passages and writes answers from them, and where it can go wrong.">
+    <link rel="canonical" href="https://wwaijd.org/how-it-works">{% endblock %}
+{% block content %}
+<h1>How It Works</h1>
+
+<h2>What happens when you ask</h2>
+<p>First the site searches the Bible for passages close in meaning to your question. Then an AI model writes an answer from those passages. The passages are listed under each answer, so you can read them yourself.</p>
+
+<h2>What it is not</h2>
+<p>Athelstan is a computer program, named after a king remembered for loving learning. It is not Jesus, a pastor, a doctor or a counselor. It does not speak for God, and it cannot pray for you. "We know in part," Paul wrote (1 Corinthians 13:9), and a program knows less.</p>
+
+<h2>Where it can go wrong</h2>
+<ul>
+    <li>It can pick passages that do not really fit, or miss better ones.</li>
+    <li>It can misread a passage or leave out its setting. Open the whole chapter before you lean on one verse.</li>
+    <li>Faithful Christians disagree about some questions. An answer here is one reading.</li>
+</ul>
+<p>Check what it says against Scripture, and talk with people who know you.</p>
+
+<h2>Bible translations</h2>
+<p>The Bible reader has {{ versions|length }} translation{{ '' if versions|length == 1 else 's' }}: {{ versions|map(attribute='name')|join(', ') }}. Each verse page shows the translations side by side. Answers use the King James Version unless you choose another in the chat.</p>
+
+<h2>What you can do here</h2>
+<ul>
+    <li><a href="/">Ask a question</a>, or have it write a short study, a prayer or a parable. Tones change how gentle or direct an answer is.</li>
+    <li><a href="/bible">Read the Bible</a> by book and chapter.</li>
+    <li><a href="/devotional">Read the verse of the day</a> with a short reflection.</li>
+    <li><a href="/prayers">Ask for prayer</a>, and pray for others.</li>
+    <li><a href="/plans">Follow a 5-day reading plan</a>.</li>
+</ul>
+<p>What we keep, and what we do not, is on the <a href="/privacy">privacy page</a>.</p>
+{% endblock %}
