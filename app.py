@@ -1070,7 +1070,7 @@ def main():
     if not rag:
         print("\n[!] WARNING: RAG pipeline not initialized!", flush=True)
         print("Please run 'python build_embeddings.py' first to create the vector database.", flush=True)
-    print("* Open your browser to: http://localhost:5000", flush=True)
+    print(f"* Open your browser to: http://localhost:{os.getenv('WWAIJD_PORT', '5000')}", flush=True)
     print(f"* Traffic log: {tracing.LOG_DIR / tracing.LOG_NAME}", flush=True)
     print("Press Ctrl+C to stop the server\n", flush=True)
 
